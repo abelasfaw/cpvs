@@ -1,8 +1,10 @@
-# Project Title
+## Project Title
+
+# CPVS - Collaborative Puzzle Solving Platform
 
 ## Description
 
-This is a brief description of the project. It aims to provide a high-level overview of what the project does, its primary purpose, and its main features. This section should quickly convey the value proposition to new users and contributors.
+CPVS (Collaborative Puzzle Solving Platform) is a web application designed to provide a platform for users to solve puzzles collaboratively. It integrates with Supabase for authentication and database management, and is built using Next.js and React. Users can sign up, log in, view puzzles, solve them, and interact with other users through voting and potentially a leaderboard.
 
 ## Installation
 
@@ -12,9 +14,18 @@ To get this project up and running on your local machine, please follow these st
 
 Before you begin, ensure you have the following installed:
 
-*   Node.js (version X.X.X or higher)
-*   npm (version X.X.X or higher) or Yarn (version X.X.X or higher)
-*   Any other specific dependencies (e.g., Docker, Python, etc.)
+*   Node.js (version 18.x or higher recommended)
+*   npm (version 9.x or higher) or Yarn (version 1.x or higher)
+*   Supabase project set up with the necessary tables (e.g., `profiles`, `puzzles`, `user_solved_puzzles`, `user_puzzle_votes`) and API keys.
+
+Key dependencies for this project include:
+*   `@supabase/ssr`: ^0.7.0
+*   `@supabase/supabase-js`: ^2.57.4
+*   `next`: 15.5.3
+*   `react`: 19.1.0
+*   `react-dom`: 19.1.0
+*   `tailwindcss`: ^4
+*   `typescript`: ^5
 
 ### Step-by-step instructions
 
@@ -32,14 +43,16 @@ Before you begin, ensure you have the following installed:
     # or yarn install
     ```
 
-3.  **Configuration (if any):**
+3.  **Configuration:**
 
-    If your project requires specific environment variables or configuration files (e.g., `.env`), please provide instructions here.
+    Create a `.env.local` file in the root of the project and add your Supabase environment variables:
 
-    ```bash
-    cp .env.example .env
-    # Edit .env with your specific settings
     ```
+    NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+    ```
+
+    Replace `YOUR_SUPABASE_URL` and `YOUR_PUBLIC_SUPABASE_ANON_KEY` with your actual Supabase project URL and public anon key.
 
 ## Usage
 
