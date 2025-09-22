@@ -1,11 +1,21 @@
-"use client";
-
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import {puzzles} from "@/lib/seed";
+import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import styles from "./PuzzlesPage.module.css"; // Import the CSS module
 
-export default function PuzzlesPage() {
+export default async function PuzzlesPage() {
+  const supabase = createClient();
+  const { data: puzzles, error } = await supabase.from("puzzles").select("*");
+
+  if (error) {
+    console.error("Error fetching puzzles:", error);
+    return <div>Error loading puzzles.</div>;
+  }
+
+  if (!puzzles) {
+    return <div>No puzzles found.</div>;
+  }
+
   return (
     <div className={styles.container}>
       <header className={styles.header}>
