@@ -1,0 +1,204 @@
+/* Base Styles */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-text-dark);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav li {
+  margin-left: 1.5rem;
+}
+
+.nav a {
+  color: var(--color-text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav a:hover,
+.nav a:focus {
+  color: var(--color-secondary);
+}
+
+.filterSortBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: var(--color-background-light);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filterSortBar label {
+  margin-right: 0.5rem;
+  font-weight: 500;
+}
+
+.filterSortBar select,
+.filterSortBar button {
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filterSortBar select:hover,
+.filterSortBar button:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(106, 5, 114, 0.2);
+}
+
+.filterSortBar select:focus,
+.filterSortBar button:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(106, 5, 114, 0.3);
+}
+
+.puzzleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.puzzleCard {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.puzzleCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.puzzleCardHeader {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.puzzleCardTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-light);
+}
+
+.puzzleCardDescription {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.puzzleCardContent {
+  padding: 1rem;
+  flex-grow: 1;
+  color: var(--color-text-light);
+}
+
+.puzzleCardFooter {
+  padding: 1rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.difficulty {
+  padding: 0.3rem 0.6rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.difficulty.easy {
+  background-color: var(--color-accent-easy);
+}
+
+.difficulty.medium {
+  background-color: var(--color-accent-medium);
+}
+
+.difficulty.hard {
+  background-color: var(--color-accent-hard);
+}
+
+.solveButton {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.solveButton:hover {
+  background-color: var(--color-secondary);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav ul {
+    margin-top: 1rem;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav li {
+    margin: 0.5rem 0;
+  }
+
+  .filterSortBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filterSortBar > div {
+    margin-bottom: 1rem;
+  }
+
+  .filterSortBar select,
+  .filterSortBar button {
+    width: 100%;
+  }
+}
