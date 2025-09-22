@@ -4,7 +4,7 @@ import Link from "next/link";
 import styles from "./PuzzlesPage.module.css"; // Import the CSS module
 
 export default async function PuzzlesPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: puzzles, error } = await supabase.from("puzzles").select("*");
 
   if (error) {

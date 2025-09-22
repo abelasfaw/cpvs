@@ -11,13 +11,13 @@ interface PuzzlePageProps {
   params: { id: string };
 }
 
-const PuzzlePage: React.FC<PuzzlePageProps> = ({ params }) => {
+const PuzzlePage: React.FC<PuzzlePageProps> =  ({ params }) => {
   const [puzzle, setPuzzle] = React.useState<any>(null);
   const [loadingPuzzle, setLoadingPuzzle] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
-
   React.useEffect(() => {
     const fetchPuzzle = async () => {
+
       const supabase = createClient();
       const { data, error } = await supabase.from('puzzles').select('*').eq('id', params.id).single();
       if (error) {

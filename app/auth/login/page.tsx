@@ -8,6 +8,31 @@ export default async function Login({
 }: {
   searchParams: { message: string } | undefined;
 }) {
+  /**
+   * Login page component for user authentication.
+   * This component handles user sign-in functionality, displays messages, and redirects upon successful authentication.
+   *
+   * Why it's needed:
+   * - Provides a dedicated interface for users to log into their accounts.
+   * - Integrates with Supabase for secure authentication, managing user sessions.
+   * - Ensures a smooth user experience by handling sign-in attempts and displaying relevant feedback.
+   *
+   * Assumptions:
+   * - Supabase client is correctly configured for server-side operations.
+   * - The `/puzzles` route exists for redirection after successful login.
+   * - `LoginPage.module.css` provides the necessary styling for the login form.
+   *
+   * Edge cases:
+   * - Invalid credentials will result in an error message displayed to the user.
+   * - Network issues during sign-in will also be reflected as an error message.
+   * - If the user is already authenticated, they might be redirected directly to `/puzzles` (though not explicitly handled here, it's a common pattern).
+   *
+   * Connections to other components:
+   * - `createClient`: Used to interact with Supabase for authentication.
+   * - `redirect`: From `next/navigation`, used to navigate the user after sign-in attempts.
+   * - `Link`: From `next/link`, used for navigation to the sign-up page.
+   * - `LoginPage.module.css`: Provides the visual styling for the login form.
+   */
   const message = searchParams?.message;
 
   const signIn = async (formData: FormData) => {

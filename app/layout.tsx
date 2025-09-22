@@ -25,6 +25,29 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  /**
+   * RootLayout component that defines the overall structure of the application.
+   * This component wraps all pages and provides common elements like the navigation bar and authentication context.
+   *
+   * Why it's needed:
+   * - Provides a consistent layout across all pages.
+   * - Integrates the AuthProvider to make authentication state available throughout the application.
+   * - Renders the main navigation bar, which includes links to different sections and the logout button.
+   *
+   * Assumptions:
+   * - `children` will be valid React nodes representing the current page content.
+   * - The `AuthContext` is correctly configured and provides user authentication state.
+   * - The `AuthNav` component handles the rendering of navigation links based on authentication status.
+   *
+   * Edge cases:
+   * - If `AuthNav` or `AuthProvider` fail to load, the application's core functionality (navigation, authentication) might be affected.
+   *
+   * Connections to other components:
+   * - `AuthContext`: Provides authentication state to `AuthNav` and other components within `children`.
+   * - `AuthNav`: Renders the dynamic navigation links (Puzzles, Leaderboard, Logout) based on user authentication.
+   * - `globals.css`: Provides global styles for the application.
+   * - `Geist` and `Geist_Mono`: Custom fonts used for styling.
+   */
   return (
     <html lang="en">
       <body
