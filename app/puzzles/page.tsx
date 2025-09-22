@@ -3,6 +3,30 @@ import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import styles from "./PuzzlesPage.module.css"; // Import the CSS module
 
+/**
+ * PuzzlesPage component displays a list of puzzles, allowing users to browse, filter, and sort them.
+ * It fetches puzzle data from Supabase and renders each puzzle as a card.
+ *
+ * Why it's needed:
+ * - Provides the main entry point for users to discover and select puzzles.
+ * - Integrates with Supabase to dynamically load puzzle content.
+ * - Offers filtering and sorting options to enhance user experience.
+ *
+ * Assumptions:
+ * - Supabase client is correctly configured for server-side operations.
+ * - The `puzzles` table in Supabase contains `id`, `question`, `category`, `difficulty`, `upvotes`, and `downvotes` columns.
+ * - `PuzzlesPage.module.css` provides the necessary styling.
+ *
+ * Edge cases:
+ * - No puzzles found: Displays a message indicating that no puzzles are available.
+ * - Error fetching puzzles: Displays an error message if there's an issue with data retrieval.
+ *
+ * Connections to other components:
+ * - `createClient`: Used to interact with Supabase for fetching puzzle data.
+ * - `Link`: From `next/link`, used for navigation to individual puzzle pages, home, leaderboard, and profile.
+ * - `Card`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`: UI components for displaying puzzle details.
+ * - `PuzzlesPage.module.css`: Provides styling for the page.
+ */
 export default async function PuzzlesPage() {
   const supabase = await createClient();
   const { data: puzzles, error } = await supabase.from("puzzles").select("*");

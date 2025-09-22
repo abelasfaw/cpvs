@@ -11,6 +11,36 @@ interface PuzzlePageProps {
   params: { id: string };
 }
 
+/**
+ * PuzzlePage component displays a single puzzle, handles user interaction for solving,
+ * and manages voting functionality for authenticated users.
+ *
+ * Why it's needed:
+ * - Provides the core interface for users to engage with individual puzzles.
+ * - Integrates puzzle fetching, answer submission, and voting mechanisms.
+ * - Ensures a dynamic and interactive experience for puzzle solving.
+ *
+ * Assumptions:
+ * - Supabase client is correctly configured for client-side operations.
+ * - The `AuthContext` provides the current user's authentication status.
+ * - The `puzzles` table in Supabase contains `id`, `title`, `question`, `answer`, `category`, `difficulty`, `upvotes`, and `downvotes` columns.
+ * - The `user_solved_puzzles` table exists for recording solved puzzles.
+ * - The `user_puzzle_votes` table exists for recording user votes.
+ * - `PuzzlePage.module.css` provides the necessary styling.
+ *
+ * Edge cases:
+ * - Puzzle not found: Displays an error message.
+ * - Unauthenticated users: Prompts them to log in to solve or vote.
+ * - Already voted: Prevents multiple votes from the same user on the same puzzle.
+ * - Network errors: Displays alerts for failed operations (fetching, solving, voting).
+ *
+ * Connections to other components:
+ * - `createClient`: Used to interact with Supabase for data fetching and updates.
+ * - `useAuth`: Consumes the authentication context to get user information.
+ * - `useRouter`: From `next/navigation`, used for programmatic navigation (e.g., to login page).
+ * - `Card`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`: UI components for displaying puzzle details.
+ * - `PuzzlePage.module.css`: Provides styling for the page.
+ */
 const PuzzlePage: React.FC<PuzzlePageProps> =  ({ params }) => {
   const [puzzle, setPuzzle] = React.useState<any>(null);
   const [loadingPuzzle, setLoadingPuzzle] = React.useState(true);
